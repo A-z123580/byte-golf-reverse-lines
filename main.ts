@@ -1,2 +1,1 @@
-f=require('fs')
-f.writeSync(1,`${f.readFileSync(0)}`.replace(/[^\n]+/g,l=>[...l].reverse().join``))
+f=require('fs');d='/input/';a=f.existsSync(d)&&f.readdirSync(d)[0];s=''+f.readFileSync(a?d+a:0);o=s?s.replace(/[^\n]+/g,l=>[...l].reverse().join``)+(s.at(-1)=='\n'?'':'\n'):'';a?f.writeFileSync('/output/'+a.slice(0,-2)+'out',o):f.writeSync(1,o)
