@@ -1,4 +1,5 @@
-s=require('fs')
-f=s.globSync`/input/*.in`[0]
-a=(s.readFileSync(f||0)+'').split`\n`;a.at(-1)||a.pop()
-s.writeFileSync(f?`/output/${f.slice(7,-3)}.out`:1,a.map(l=>[...l].reverse().join``+'\n').join``)
+f=require('fs')
+g=f.globSync('/input/*.in')[0]
+t=''+f.readFileSync(g||0)
+o=t?t.replace(/\n$/,'').split`\n`.map(l=>[...l].reverse().join``).join`\n`+'\n':''
+f.writeFileSync(g?'/output/'+g.slice(7,-2)+'out':1,o)
